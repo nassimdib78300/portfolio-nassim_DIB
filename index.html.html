@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nassim DIB — Portfolio BTS SIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&amp;family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --accent: #3b82f6;
+    --accent2: #60a5fa;
+    --accent-soft: rgba(59,130,246,0.12);
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --border: rgba(255,255,255,0.07);
+    --radius: 14px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 64px;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.5px;
+    color: var(--text);
+  }
+  .logo span { color: var(--accent); }
+
+  nav { display: flex; gap: 4px; }
+
+  nav button {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  nav button:hover { color: var(--text); background: var(--accent-soft); }
+  nav button.active { color: var(--accent2); background: var(--accent-soft); }
+
+  /* ---- LAYOUT ---- */
+  .page { display: none; padding: 48px 40px; max-width: 1000px; margin: 0 auto; }
+  .page.active { display: block; }
+
+  /* ---- HERO ---- */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 56px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent2);
+    border: 1px solid rgba(96,165,250,0.25);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--accent); }
+
+  .hero p {
+    color: var(--text-muted);
+    font-size: 15px;
+    max-width: 500px;
+    margin-bottom: 28px;
+  }
+
+  .hero-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #1d4ed8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .contact-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .chip svg { width: 14px; height: 14px; color: var(--accent2); }
+
+  /* ---- CARDS ---- */
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(96,165,250,0.3); }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    gap: 12px;
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .badge {
+    background: var(--accent-soft);
+    color: var(--accent2);
+    border: 1px solid rgba(96,165,250,0.2);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .card p { color: var(--text-muted); font-size: 14px; }
+
+  .task-list { list-style: none; margin-top: 10px; }
+  .task-list li {
+    color: var(--text-muted);
+    font-size: 14px;
+    padding: 4px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .task-list li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  /* skills grid */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .skill-pill {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .skill-pill:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+  /* grid 2 cols */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+  @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } .hero { grid-template-columns: 1fr; } .hero-avatar { display: none; } }
+
+  /* ---- VEILLE ---- */
+  .veille-intro {
+    background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(29,78,216,0.05));
+    border: 1px solid rgba(96,165,250,0.2);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 32px;
+  }
+  .veille-intro h2 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 10px; }
+  .veille-intro p { color: var(--text-muted); font-size: 14px; }
+
+  .source-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .source-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(96,165,250,0.2);
+    color: var(--accent2);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .source-card a { color: var(--accent2); font-size: 13px; text-decoration: none; }
+  .source-card a:hover { text-decoration: underline; }
+  .source-card p { color: var(--text-muted); font-size: 13px; margin-top: 4px; }
+
+  /* ---- BADGE ---- */
+  .badge-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .badge-section h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 8px; }
+  .badge-section p { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; }
+
+  /* badge FunMOOC img placeholder */
+  .badge-img-wrapper {
+    display: inline-block;
+    border: 2px solid rgba(96,165,250,0.3);
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 480px;
+    width: 100%;
+  }
+  .badge-img-wrapper img { width: 100%; display: block; }
+
+  /* ---- CV SECTION ---- */
+  .cv-wrapper {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .cv-wrapper p { color: var(--text-muted); font-size: 14px; text-align: center; }
+  .cv-data {
+    width: 100%;
+    max-width: 520px;
+    background: #fff;
+    color: #111;
+    border-radius: 10px;
+    padding: 32px 36px;
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+  .cv-data h2 { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: #1e40af; margin-bottom: 2px; }
+  .cv-data .cv-subtitle { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+  .cv-data .cv-section { margin-top: 18px; }
+  .cv-data .cv-section h3 { font-size: 11px; font-weight: 700; color: #1e40af; text-transform: uppercase; letter-spacing: 1.5px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin-bottom: 8px; }
+  .cv-data .cv-item { margin-bottom: 10px; }
+  .cv-data .cv-item strong { font-weight: 600; }
+  .cv-data .cv-item .date { font-size: 11px; color: #94a3b8; }
+  .cv-data ul { padding-left: 18px; color: #475569; }
+  .cv-data ul li { margin-bottom: 3px; }
+
+  /* ---- CONTACT FORM ---- */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .contact-grid { grid-template-columns: 1fr; } }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label { font-size: 12px; font-weight: 600; letter-spacing: 0.5px; color: var(--text-muted); text-transform: uppercase; }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--accent); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  .btn-send {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-send:hover { background: #2563eb; }
+  .btn-send:active { transform: scale(0.98); }
+
+  .success-msg {
+    display: none;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.3);
+    color: #86efac;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 14px;
+    margin-top: 16px;
+  }
+
+  /* wifi diagram */
+  .wifi-diagram {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .wifi-arcs { position: relative; display: inline-block; width: 120px; height: 80px; margin-bottom: 8px; }
+  .wifi-arcs span {
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50% 50% 0 0;
+    border: 3px solid var(--accent);
+    border-bottom: none;
+    opacity: 0.3;
+    animation: pulse-wifi 2s infinite;
+  }
+  .wifi-arcs span:nth-child(1) { width: 30px; height: 20px; animation-delay: 0s; opacity: 1; }
+  .wifi-arcs span:nth-child(2) { width: 60px; height: 40px; animation-delay: 0.2s; opacity: 0.7; }
+  .wifi-arcs span:nth-child(3) { width: 90px; height: 60px; animation-delay: 0.4s; opacity: 0.45; }
+  .wifi-arcs span:nth-child(4) { width: 120px; height: 80px; animation-delay: 0.6s; opacity: 0.2; }
+  .wifi-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; display: inline-block; }
+  @keyframes pulse-wifi { 0%,100%{opacity:inherit;} 50%{opacity:0.15;} }
+
+  /* footer */
+  footer {
+    text-align: center;
+    padding: 32px 20px;
+    color: var(--text-muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Nassim <span>DIB</span></div>
+<nav>
+<button class="active" onclick="show('profil', this)">Profil</button>
+<button onclick="show('formation', this)">Formation</button>
+<button onclick="show('stages', this)">Stages</button>
+<button onclick="show('projets', this)">Projets</button>
+<button onclick="show('certifications', this)">Certifications</button>
+<button onclick="show('veille', this)">Veille Techno</button>
+<button onclick="show('contact', this)">Contact</button>
+</nav>
+</header>
+<!-- =========== PROFIL =========== -->
+<div class="page active" id="profil">
+<div class="hero">
+<div>
+<div class="hero-tag">BTS SIO SISR—Initiale </div>
+<h1>Nassim <span>DIB</span></h1>
+<p>Etudiant en BTS SIO (Services Informatiques aux Organisations) en initiale. Passionné par les systemes numeriques, les reseaux et le developpement informatique.</p>
+<div class="contact-chips">
+<div class="chip">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"></path></svg>
+          06.24.81.26.35
+        </div>
+<div class="chip">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          nassim.dib78300@gmail.com
+        </div>
+<div class="chip">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Poissy, 78300
+        </div>
+</div>
+</div>
+<div class="hero-avatar">ND</div>
+</div>
+<div class="section-title">A propos</div>
+<div class="card" style="margin-bottom:28px;">
+<p>Actuellement en BTS SIO SISR, je souhaite développer mes compétences en informatique au sein d'une entreprise. Mes expériences de stage m'ont permis d'acquérir des bases en configuration réseau, développement de bases de données et maintenance informatique. Je suis motivé, ponctuel et toujours prêt à apprendre de nouvelles technologies.</p>
+</div>
+<div class="section-title">Competences</div>
+<div class="skills-grid">
+<div class="skill-pill">Configuration reseau</div>
+<div class="skill-pill">Configuration Switch</div>
+<div class="skill-pill">Developpement IA</div>
+<div class="skill-pill">Base de donnees</div>
+<div class="skill-pill">WAMP / XAMPP</div>
+<div class="skill-pill">Reparation materielle</div>
+<div class="skill-pill">Cameras de surveillance</div>
+<div class="skill-pill">Bon relationnel</div>
+<div class="skill-pill">Rigueur</div>
+<div class="skill-pill">Ponctualite</div>
+<div class="skill-pill">Adaptabilite</div>
+<div class="skill-pill">Permis de conduire obtenu</div>
+</div>
+<div class="section-title">Loisirs</div>
+<div class="grid-2">
+<div class="card"><div class="card-title">Football</div><p>Pratique reguliere du football, sport d'equipe qui developpe l'esprit collectif et la communication.</p></div>
+<div class="card"><div class="card-title">Sport automobile</div><p>Passion pour le sport automobile et la mecanique automobile.</p></div>
+<div class="card"><div class="card-title">Voyages</div><p>Decouverte de nouvelles cultures et environnements a travers les voyages.</p></div>
+<div class="card"><div class="card-title">Informatique</div><p>Reparation de telephones, ordinateurs (cartes meres, ecrans), formatage et installation de cameras.</p></div>
+</div>
+</div>
+<!-- =========== FORMATION =========== -->
+<div class="page" id="formation">
+<div class="hero-tag">Parcours scolaire</div>
+<h1 style="font-family:'Syne',sans-serif;font-weight:800;font-size:42px;letter-spacing:-1px;margin-bottom:40px;">Formation</h1>
+<div class="section-title">Diplômes et formation en cours</div>
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title">BTS SIO — Services Informatiques aux Organisations</div>
+<p style="margin-top:4px;">Option SISR — Solutions d'infrastructure, systèmes et réseaux</p>
+</div>
+<div class="badge">En cours</div>
+</div>
+<p>Le BTS SIO est un diplôme national de niveau bac+2 qui se prépare en deux ans après le baccalauréat. Il forme des professionnels capables de participer à la mise en place, à la gestion et à la maintenance des services informatiques d'une organisation.</p>
+<p style="margin-top:12px;"><strong>Mon option : SISR</strong> (Solutions d'infrastructure, systèmes et réseaux). Cette spécialité est axée sur l'installation, la configuration, la sécurisation et la maintenance des réseaux et des systèmes informatiques. On y étudie notamment les serveurs, les équipements réseau, les systèmes d'exploitation, les services réseau, la cybersécurité et l'assistance aux utilisateurs.</p>
+<p style="margin-top:12px;"><strong>Compétences développées :</strong></p>
+<ul>
+<li>Installer et configurer des équipements et des services réseau.</li>
+<li>Administrer des systèmes Windows et Linux et gérer des serveurs.</li>
+<li>Mettre en place des services comme DHCP, DNS et Active Directory.</li>
+<li>Assurer la maintenance, le dépannage et le support informatique.</li>
+<li>Appliquer les bonnes pratiques de sécurité et protéger les infrastructures.</li>
+</ul>
+<p style="margin-top:12px;"><strong>Durée :</strong> 2 ans. <strong>Statut :</strong> formation en cours.</p>
+<p style="margin-top:12px;"><strong>Débouchés après le BTS :</strong> technicien systèmes et réseaux, technicien support informatique, technicien d'infrastructure, technicien d'exploitation ou administrateur réseaux junior selon l'expérience et les responsabilités du poste.</p>
+<p style="margin-top:12px;"><strong>Mon projet d'études :</strong> je souhaite poursuivre en licence professionnelle dans le domaine des réseaux, des systèmes ou de la cybersécurité. À plus long terme, mon objectif est de continuer mes études jusqu'à un niveau bac+5 afin de devenir ingénieur en cybersécurité.</p>
+</div>
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title">Baccalauréat Professionnel SN — Systèmes Numériques</div>
+<p style="margin-top:4px;">Lycée professionnel</p>
+</div>
+<div class="badge">2025</div>
+</div>
+<p>Formation aux systèmes numériques, à la maintenance informatique et à l'électronique. Acquisition des bases en réseaux, en équipements numériques et en systèmes embarqués.</p>
+</div>
+<div class="card">
+<div class="card-header">
+<div><div class="card-title">Brevet des collèges</div></div>
+<div class="badge">2022</div>
+</div>
+<p>Obtention du diplôme national du brevet (DNB).</p>
+</div>
+<div class="section-title">Projet professionnel</div>
+<div class="card">
+<div class="card-title" style="margin-bottom:10px;">Devenir ingénieur en cybersécurité</div>
+<p>Mon objectif professionnel est de devenir ingénieur en cybersécurité. Je souhaite approfondir mes connaissances en réseaux, systèmes, administration et sécurité informatique. Après mon BTS SIO SISR, je souhaite intégrer une licence professionnelle liée aux réseaux et à la cybersécurité, puis poursuivre vers une formation de niveau bac+5 pour me spécialiser davantage.</p>
+</div>
+</div>
+<!-- =========== STAGES =========== -->
+<div class="page" id="stages">
+<div class="hero-tag">Expériences professionnelles</div>
+<h1 style="font-family:'Syne',sans-serif;font-weight:800;font-size:42px;letter-spacing:-1px;margin-bottom:40px;">Stages &amp; expériences professionnelles</h1>
+<div class="section-title">BTS SIO SISR — Formation en cours</div>
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title">ETF Services — Groupe VINCI</div>
+<p style="margin-top:4px;">Stage de première année — 6 semaines</p>
+</div>
+<div class="badge">1re année</div>
+</div>
+<p style="margin-bottom:10px;"><strong>Présentation de la structure :</strong> ETF Services intervient dans le secteur ferroviaire. L'entreprise accompagne les chantiers liés aux voies ferrées et contribue à leur organisation et à leur sécurisation. Ses activités comprennent notamment la sécurité ferroviaire, l'acheminement de matériel et l'accompagnement des travaux.</p>
+<p style="margin-bottom:10px;"><strong>Mes missions :</strong></p>
+<ul class="task-list">
+<li><strong>Réseaux informatiques :</strong> configuration d'un switch, paramétrage des VLAN et des ports, et découverte de la gestion d'un réseau local.</li>
+<li><strong>Intelligence artificielle :</strong> participation à un projet d'IA, notamment autour de Smart Schedule, et découverte de différents usages de l'intelligence artificielle dans un contexte professionnel.</li>
+<li><strong>Découverte du secteur :</strong> familiarisation avec le domaine ferroviaire, son fonctionnement et les métiers de l'entreprise.</li>
+</ul>
+<p style="margin-top:12px;"><strong>Compétences développées :</strong> notions de configuration réseau, découverte de l'IA en entreprise, travail en équipe et compréhension d'un environnement professionnel.</p>
+</div>
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title">Stage de deuxième année — Entreprise à définir</div>
+<p style="margin-top:4px;">Stage prévu — 7 semaines</p>
+</div>
+<div class="badge">À venir</div>
+</div>
+<p>Un stage de 7 semaines est prévu au cours de la deuxième année de BTS SIO SISR. La structure d'accueil et les missions seront ajoutées une fois le stage réalisé.</p>
+</div>
+<div class="section-title">Baccalauréat professionnel SN — Systèmes numériques</div>
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title">Altameos Multimédia</div>
+<p style="margin-top:4px;">Stage de terminale — 6 semaines</p>
+</div>
+<div class="badge">Terminale</div>
+</div>
+<p style="margin-bottom:10px;"><strong>Présentation de la structure :</strong> Altameos Multimédia est une agence web spécialisée dans la communication digitale et les services numériques. Ses activités comprennent notamment la création et l'hébergement de sites internet, le développement web et mobile, ainsi que le référencement.</p>
+<p style="margin-bottom:10px;"><strong>Mes missions :</strong></p>
+<ul class="task-list">
+<li>Réalisation et manipulation d'une base de données.</li>
+<li>Utilisation d'environnements et d'outils informatiques tels que WAMP et XAMPP.</li>
+</ul>
+<p style="margin-top:12px;"><strong>Compétences développées :</strong> découverte de la gestion de bases de données et utilisation d'outils permettant de mettre en place un environnement de développement web local.</p>
+</div>
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title">Triel Phone — Triel-sur-Seine</div>
+<p style="margin-top:4px;">Stage de seconde — 6 semaines</p>
+</div>
+<div class="badge">Seconde</div>
+</div>
+<p style="margin-bottom:10px;"><strong>Présentation de la structure :</strong> Triel Phone est un atelier spécialisé dans la réparation de téléphones mobiles et d'appareils informatiques. L'activité comprend le diagnostic des pannes et l'accompagnement des clients dans leurs besoins de réparation.</p>
+<p style="margin-bottom:10px;"><strong>Mes missions :</strong></p>
+<ul class="task-list">
+<li>Participation à la réparation de téléphones et d'appareils informatiques.</li>
+<li>Accueil des clients et échanges pour comprendre leurs demandes.</li>
+</ul>
+<p style="margin-top:12px;"><strong>Compétences développées :</strong> premières notions de diagnostic et de réparation, sens du service, communication et relation client.</p>
+</div>
+</div>
+<!-- =========== PROJETS =========== -->
+<div class="page" id="projets">
+<div class="hero-tag">Réalisations informatiques</div>
+<h1 style="font-family:'Syne',sans-serif;font-weight:800;font-size:42px;letter-spacing:-1px;margin-bottom:40px;">Projets</h1>
+<div class="section-title">Administration d'un serveur Windows Server</div>
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title">Mise en place d'une machine virtuelle Windows Server</div>
+<p style="margin-top:4px;">Projet réalisé en groupe de 3</p>
+</div>
+<div class="badge">Projet en groupe</div>
+</div>
+<p>Dans le cadre de ce projet, nous avons travaillé en équipe de trois afin de créer et de configurer une machine virtuelle sous Windows Server. L'objectif était de découvrir l'administration d'un serveur et de mettre en place plusieurs services essentiels au fonctionnement d'un réseau informatique.</p>
+<p style="margin-top:14px;"><strong>Services installés et configurés :</strong></p>
+<ul>
+<li><strong>DHCP (Dynamic Host Configuration Protocol) :</strong> permet d'attribuer automatiquement une adresse IP et les paramètres réseau aux appareils qui se connectent au réseau.</li>
+<li><strong>DNS (Domain Name System) :</strong> permet de traduire les noms de machines ou de domaines en adresses IP afin de faciliter leur identification sur le réseau.</li>
+<li><strong>AD DS (Active Directory Domain Services) :</strong> permet de centraliser la gestion des utilisateurs, des groupes, des ordinateurs et des ressources d'un domaine Windows.</li>
+</ul>
+<p style="margin-top:14px;"><strong>Objectifs et compétences travaillées :</strong></p>
+<ul>
+<li>Découvrir la virtualisation et créer une machine virtuelle serveur.</li>
+<li>Installer et prendre en main l'environnement Windows Server.</li>
+<li>Mettre en place des services réseau utilisés dans les infrastructures d'entreprise.</li>
+<li>Comprendre le rôle du serveur dans la gestion des adresses IP, de la résolution de noms et des comptes utilisateurs.</li>
+<li>Travailler en équipe, répartir les tâches et vérifier le fonctionnement des services.</li>
+</ul>
+<p style="margin-top:14px;"><strong>Ce que ce projet m'a apporté :</strong> une meilleure compréhension du fonctionnement d'un réseau avec serveur, des services DHCP et DNS, ainsi que de la gestion centralisée avec Active Directory. Ce projet m'a permis de développer des compétences directement liées à l'option SISR du BTS SIO.</p>
+</div>
+<div class="section-title">Mise en place d'une plateforme Nextcloud</div>
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title">Nextcloud — Stockage et partage de fichiers</div>
+<p style="margin-top:4px;">Projet informatique</p>
+</div>
+<div class="badge">SISR</div>
+</div>
+<p>Nextcloud est une solution de cloud privé qui permet de stocker, synchroniser et partager des fichiers à partir d'une interface accessible depuis un navigateur ou une application. Ce projet permet de découvrir le fonctionnement d'un service de stockage collaboratif et les enjeux liés à l'accès aux données.</p>
+<p style="margin-top:14px;"><strong>Notions abordées :</strong></p>
+<ul>
+<li>Découvrir le rôle d'une plateforme de cloud privé.</li>
+<li>Comprendre le stockage, la synchronisation et le partage de fichiers.</li>
+<li>Identifier les enjeux de gestion des utilisateurs, des droits d'accès et de la sécurité des données.</li>
+</ul>
+</div>
+<div class="section-title">Gestion de parc informatique avec GLPI</div>
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title">GLPI — Gestion des services informatiques</div>
+<p style="margin-top:4px;">Projet informatique</p>
+</div>
+<div class="badge">SISR</div>
+</div>
+<p>GLPI est un outil de gestion de parc informatique et de services d'assistance (helpdesk). Il permet notamment de centraliser les informations sur les équipements, de suivre les incidents et les demandes des utilisateurs, et d'organiser le support informatique.</p>
+<p style="margin-top:14px;"><strong>Notions abordées :</strong></p>
+<ul>
+<li>Comprendre l'inventaire et le suivi d'un parc informatique.</li>
+<li>Découvrir la gestion des tickets d'incident et des demandes d'assistance.</li>
+<li>Comprendre l'intérêt de centraliser les informations pour faciliter la maintenance et le support aux utilisateurs.</li>
+</ul>
+</div>
+</div>
+<!-- =========== CERTIFICATIONS =========== -->
+<div class="page" id="certifications">
+<div class="hero-tag">Diplomes &amp; Badges</div>
+<h1 style="font-family:'Syne',sans-serif;font-weight:800;font-size:42px;letter-spacing:-1px;margin-bottom:40px;">Certifications</h1>
+<div class="section-title">Open Badge FUN MOOC</div>
+<img alt="Open Badge FUN MOOC - Nassim DIB" src="Capture_d_écran_2026-05-19_165403.png" style="display:block;max-width:520px;width:100%;border-radius:10px;margin-bottom:28px;"/>
+<div class="section-title">Certification en cours — Cisco Networking Academy</div>
+<div class="card">
+<div class="card-header">
+<div>
+<div class="card-title">Ethical Hacker — Cisco Networking Academy</div>
+<p style="margin-top:4px;">Formation en cours</p>
+</div>
+<div class="badge">En cours</div>
+</div>
+<p>Je suis actuellement la formation « Ethical Hacker » proposée par Cisco Networking Academy. Elle permet de découvrir les principes du piratage éthique et de comprendre comment les professionnels de la cybersécurité identifient les vulnérabilités afin de mieux protéger les systèmes informatiques.</p>
+<p style="margin-top:10px;">Cette formation contribue à développer mes connaissances en sécurité informatique, en analyse des risques et en bonnes pratiques de protection des réseaux et des systèmes. La certification est en cours de préparation et n'est pas encore obtenue.</p>
+<a href="https://www.netacad.com/" rel="noopener noreferrer" style="display:inline-block;margin-top:12px;color:var(--accent);font-weight:600;text-decoration:none;" target="_blank">Cisco Networking Academy ↗</a>
+</div>
+<div class="section-title">Badges numériques — Credly</div>
+<div class="badge-section">
+<h3>Mon profil Credly</h3>
+<p>Retrouvez sur mon profil Credly les badges numériques et les compétences que j'ai obtenus au cours de mes formations, notamment dans le domaine des réseaux et de l'informatique.</p>
+<a href="https://www.credly.com/users/nassim-dib.1471649f/badges/credly" rel="noopener noreferrer" style="display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:12px 22px;font-weight:600;font-size:14px;text-decoration:none;" target="_blank">
+      Voir mes badges sur Credly ↗
+    </a>
+</div>
+<div class="section-title">CV</div>
+<div class="cv-wrapper">
+<p>Curriculum Vitae — Nassim DIB</p>
+<div class="cv-data">
+<h2>NASSIM DIB</h2>
+<div class="cv-subtitle">Services Informatiques aux Organisations (SIO)</div>
+<p style="color:#475569;font-size:13px;">Actuellement en BTS SIO option SISR, je souhaite poursuivre mes études en licence professionnelle orientée réseaux et cybersécurité. Mon objectif à long terme est de devenir ingénieur en cybersécurité.</p>
+<div class="cv-section">
+<h3>Contact</h3>
+<div class="cv-item">
+          06.24.81.26.35<br/>
+          nassim.dib78300@gmail.com<br/>
+          13 rue du pont ancien, 78300 POISSY
+        </div>
+</div>
+<div class="cv-section">
+<h3>Formation</h3>
+<div class="cv-item">
+<strong>BTS SIO — Initiale—</strong><br/>
+<span class="date">2025 — en cours</span>
+</div>
+<div class="cv-item">
+<strong>Bac Pro SN (Systemes Numeriques)</strong><br/>
+<span class="date">2025</span>
+</div>
+<div class="cv-item">
+<strong>Brevet des colleges</strong><br/>
+<span class="date">2022</span>
+</div>
+</div>
+<div class="cv-section">
+<h3>Experiences</h3>
+<div class="cv-item">
+<strong>Da Vinci (Stage 1ere annee — 6 semaines)</strong>
+<ul>
+<li>Configuration d'un switch</li>
+<li>Developpement de l'IA</li>
+</ul>
+</div>
+<div class="cv-item">
+<strong>Altameos Multimedia (Stage Terminale — 6 semaines)</strong>
+<ul>
+<li>Realisation d'une base de donnees</li>
+<li>Utilisation WAMP, XAMPP</li>
+</ul>
+</div>
+<div class="cv-item">
+<strong>Triel Phone (Stage Seconde — 6 semaines)</strong>
+<ul>
+<li>Reparation telephone et ordinateur</li>
+</ul>
+</div>
+</div>
+<div class="cv-section">
+<h3>Competences</h3>
+<ul>
+<li>Configuration switch / reseaux</li>
+<li>Base de donnees (WAMP, XAMPP)</li>
+<li>Reparation materielle</li>
+<li>Cameras de surveillance</li>
+<li>Bon relationnel, rigueur, ponctualite</li>
+</ul>
+</div>
+<div class="cv-section">
+<h3>Loisirs</h3>
+<p style="color:#475569;">Football · Sport automobile · Voyages</p>
+</div>
+</div>
+</div>
+</div>
+<!-- =========== VEILLE TECHNOLOGIQUE =========== -->
+<div class="page" id="veille">
+<div class="hero-tag">Veille Technologique — Wi-Fi 8</div>
+<h1 style="font-family:'Syne',sans-serif;font-weight:800;font-size:42px;letter-spacing:-1px;margin-bottom:40px;">Veille technologique : Wi-Fi 8</h1>
+<div class="section-title">1. Qu'est-ce qu'une veille technologique ?</div>
+<div class="card">
+<p>Une veille technologique est une démarche qui consiste à rechercher, surveiller, sélectionner et analyser régulièrement des informations sur les évolutions techniques et numériques dans un domaine précis. Elle permet de rester informé des nouveautés, de comprendre les changements, d'anticiper les évolutions et de repérer les innovations qui pourraient avoir un impact sur les usages professionnels ou personnels.</p>
+<p style="margin-top:10px;">Pour réaliser une veille, on consulte régulièrement des sources fiables (sites spécialisés, constructeurs, organismes de normalisation et articles techniques), puis on vérifie et organise les informations importantes afin de suivre l'évolution du sujet dans le temps.</p>
+<p style="margin-top:10px;"><strong>Dans mon portfolio,</strong> cette veille porte exclusivement sur les évolutions du Wi-Fi, en particulier sur la future norme Wi-Fi 8.</p>
+</div>
+<div class="veille-intro">
+<h2>Mon sujet de veille</h2>
+<p>Ma veille technologique porte uniquement sur l'évolution du Wi-Fi, avec un intérêt particulier pour la prochaine génération : le Wi-Fi 8, associé au projet de norme IEEE 802.11bn. L'objectif est de suivre son développement, ses nouveautés, ses usages possibles et son arrivée progressive sur le marché.</p>
+</div>
+<div class="wifi-diagram">
+<div class="wifi-arcs"><span></span><span></span><span></span><span></span></div>
+<div class="wifi-dot"></div>
+<p style="color:var(--text-muted);font-size:13px;margin-top:10px;">Wi-Fi 8 — IEEE 802.11bn — Ultra High Reliability</p>
+</div>
+<div class="section-title">2. Qu'est-ce que le Wi-Fi 8 ?</div>
+<div class="card">
+<p>Le Wi-Fi est une technologie de réseau sans fil qui permet à des appareils comme les ordinateurs, les smartphones, les tablettes et les objets connectés de communiquer grâce à des ondes radio. Les différentes générations de Wi-Fi reposent sur les normes de la famille IEEE 802.11.</p>
+<p style="margin-top:10px;">Le Wi-Fi 8 est la prochaine génération en préparation. Son nom technique est IEEE 802.11bn et son objectif central est l'« Ultra High Reliability », c'est-à-dire une très haute fiabilité. Contrairement à une évolution qui chercherait seulement à augmenter le débit maximal, le Wi-Fi 8 cherche surtout à rendre la connexion plus régulière, plus stable et plus prévisible, notamment dans les environnements difficiles.</p>
+</div>
+<div class="section-title">3. Pourquoi développer une nouvelle génération ?</div>
+<div class="card">
+<p>Les réseaux Wi-Fi accueillent de plus en plus d'appareils : téléphones, ordinateurs, téléviseurs, caméras, objets connectés et équipements professionnels. Dans les lieux très fréquentés, plusieurs réseaux peuvent se partager les mêmes fréquences. Cela peut provoquer de la congestion, des variations de latence ou des pertes de données.</p>
+<p style="margin-top:10px;">Ces problèmes sont particulièrement gênants pour les usages qui demandent une connexion régulière, comme les visioconférences, le jeu en ligne, la réalité virtuelle, les applications industrielles ou le pilotage d'équipements connectés. Le Wi-Fi 8 vise donc à améliorer l'expérience réelle, même lorsque le réseau est chargé ou que l'appareil est éloigné du point d'accès.</p>
+</div>
+<div class="section-title">4. Les améliorations attendues du Wi-Fi 8</div>
+<div class="card">
+<div class="card-title" style="margin-bottom:10px;">Une connexion plus fiable</div>
+<p>Le Wi-Fi 8 doit chercher à réduire les pertes de paquets et les variations de latence. L'objectif est de conserver une communication plus stable, plutôt que d'obtenir uniquement un débit maximal élevé dans des conditions idéales.</p>
+<div class="card-title" style="margin:18px 0 10px;">Une meilleure coordination entre les points d'accès</div>
+<p>Dans une entreprise ou un grand bâtiment, plusieurs bornes Wi-Fi peuvent fonctionner à proximité. Le Wi-Fi 8 prévoit des mécanismes de coordination entre points d'accès afin de mieux organiser l'utilisation des fréquences, de limiter les interférences et d'améliorer les performances des appareils connectés.</p>
+<div class="card-title" style="margin:18px 0 10px;">Une gestion plus efficace des interférences</div>
+<p>Des mécanismes en cours de définition, comme la réutilisation spatiale coordonnée (Co-SR) et le beamforming coordonné (Co-BF), visent à permettre aux points d'accès de mieux organiser leurs transmissions. Ces fonctions doivent aider les réseaux voisins à mieux coexister.</p>
+<div class="card-title" style="margin:18px 0 10px;">Une gestion plus souple des ressources radio</div>
+<p>Des fonctions candidates comme le Dynamic Sub-Channel Operation (DSO) doivent aider à adapter l'utilisation des sous-canaux en fonction des conditions du réseau. Le but est d'utiliser plus efficacement les ressources radio disponibles.</p>
+<div class="card-title" style="margin:18px 0 10px;">Une meilleure expérience en mobilité</div>
+<p>Le Wi-Fi 8 vise également à améliorer la continuité de la connexion lorsque les utilisateurs se déplacent entre plusieurs zones couvertes par des points d'accès. Cela peut être utile dans les bureaux, les établissements scolaires, les entrepôts et les grands bâtiments.</p>
+<p style="margin-top:14px;"><em>Important :</em> les fonctions techniques détaillées sont encore en cours de normalisation. Certaines caractéristiques peuvent donc évoluer avant la publication définitive de la norme.</p>
+</div>
+<div class="section-title">5. Wi-Fi 7 et Wi-Fi 8 : quelle différence ?</div>
+<div class="card">
+<p>Le Wi-Fi 7 (IEEE 802.11be) met fortement l'accent sur les débits très élevés, avec notamment des canaux pouvant atteindre 320 MHz, la modulation 4096-QAM et le Multi-Link Operation (MLO). Le Wi-Fi 8 (IEEE 802.11bn) s'appuie sur les générations précédentes, mais met davantage l'accent sur la fiabilité, la stabilité et la coordination entre les équipements.</p>
+<div style="overflow-x:auto;margin-top:14px;">
+<table style="width:100%;border-collapse:collapse;font-size:14px;min-width:420px;">
+<thead><tr><th style="text-align:left;padding:10px;border-bottom:1px solid var(--border);">Critère</th><th style="text-align:left;padding:10px;border-bottom:1px solid var(--border);">Wi-Fi 7</th><th style="text-align:left;padding:10px;border-bottom:1px solid var(--border);">Wi-Fi 8 (prévisionnel)</th></tr></thead>
+<tbody>
+<tr><td style="padding:10px;border-bottom:1px solid var(--border);">Norme</td><td style="padding:10px;border-bottom:1px solid var(--border);">IEEE 802.11be</td><td style="padding:10px;border-bottom:1px solid var(--border);">IEEE 802.11bn</td></tr>
+<tr><td style="padding:10px;border-bottom:1px solid var(--border);">Priorité</td><td style="padding:10px;border-bottom:1px solid var(--border);">Très hauts débits</td><td style="padding:10px;border-bottom:1px solid var(--border);">Très haute fiabilité</td></tr>
+<tr><td style="padding:10px;border-bottom:1px solid var(--border);">Technologies marquantes</td><td style="padding:10px;border-bottom:1px solid var(--border);">320 MHz, 4096-QAM, MLO</td><td style="padding:10px;border-bottom:1px solid var(--border);">Coordination multi-points d'accès et gestion améliorée des interférences</td></tr>
+<tr><td style="padding:10px;">Disponibilité</td><td style="padding:10px;">Déjà certifié et commercialisé</td><td style="padding:10px;">Norme et certification encore en préparation</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin-top:12px;">Le Wi-Fi 8 ne signifie donc pas automatiquement que tous les appareils auront un débit maximal beaucoup plus élevé que le Wi-Fi 7. Son intérêt principal est d'améliorer la qualité et la régularité de la connexion dans des conditions réelles.</p>
+</div>
+<div class="section-title">5. Dans quels domaines le Wi-Fi 8 pourra-t-il être utile ?</div>
+<div class="card">
+<ul>
+<li><strong>Entreprises :</strong> améliorer la stabilité des connexions dans les bureaux où de nombreux salariés utilisent le réseau en même temps.</li>
+<li><strong>Industrie :</strong> favoriser les communications sans fil fiables entre les équipements connectés et les systèmes de supervision.</li>
+<li><strong>Établissements scolaires :</strong> mieux gérer les connexions simultanées des élèves, des enseignants et des équipements.</li>
+<li><strong>Jeux en ligne et visioconférences :</strong> réduire les variations de latence et les interruptions qui dégradent l'expérience.</li>
+<li><strong>Réalité virtuelle et augmentée :</strong> fournir une connexion plus régulière pour les applications sensibles aux délais.</li>
+<li><strong>Objets connectés :</strong> accompagner le développement des équipements connectés dans les bâtiments et les environnements professionnels.</li>
+</ul>
+</div>
+<div class="section-title">6. Date de sortie et état d'avancement</div>
+<div class="card">
+<p>Au 13 décembre 2026, le Wi-Fi 8 n'est pas encore une norme finalisée et la certification officielle des produits n'est pas encore disponible. Le groupe de travail IEEE 802.11bn poursuit l'étude et la validation de la spécification. Le calendrier officiel de l'IEEE prévoit encore plusieurs étapes de travail et situe l'approbation finale autour de 2028.</p>
+<p style="margin-top:10px;">Des fabricants présentent déjà des composants ou des équipements basés sur des versions préliminaires du projet. Cela ne signifie pas que tous ces produits sont déjà certifiés Wi-Fi 8. Les premiers appareils peuvent nécessiter des mises à jour et leur compatibilité avec la version finale devra être vérifiée.</p>
+<p style="margin-top:10px;"><strong>À retenir :</strong> le Wi-Fi 8 se prépare aujourd'hui, mais il faut attendre la finalisation de la norme et la certification officielle pour connaître précisément les caractéristiques définitives et la disponibilité générale des équipements.</p>
+</div>
+<div class="section-title">7. Les avantages et les limites à surveiller</div>
+<div class="card">
+<p><strong>Avantages attendus :</strong></p>
+<ul>
+<li>Des connexions plus stables dans les environnements denses.</li>
+<li>Une meilleure coordination entre les points d'accès.</li>
+<li>Une réduction des perturbations et des pertes de données.</li>
+<li>Une meilleure prise en charge des usages professionnels sensibles à la latence.</li>
+</ul>
+<p style="margin-top:12px;"><strong>Points de vigilance :</strong></p>
+<ul>
+<li>Les caractéristiques définitives peuvent encore changer pendant la normalisation.</li>
+<li>Pour profiter pleinement du Wi-Fi 8, les points d'accès et les appareils clients devront être compatibles.</li>
+<li>Le renouvellement des équipements peut représenter un coût pour les particuliers et les entreprises.</li>
+<li>La qualité du réseau dépendra toujours aussi de l'installation, de l'environnement radio et de la configuration.</li>
+</ul>
+</div>
+<div class="section-title">8. Pourquoi ce sujet est important pour mon parcours en SISR</div>
+<div class="card">
+<p>Le Wi-Fi fait partie des infrastructures réseau que les professionnels SISR doivent savoir comprendre, installer, surveiller et sécuriser. Suivre l'évolution vers le Wi-Fi 8 me permet de mieux comprendre les enjeux des réseaux sans fil de demain et les besoins des entreprises.</p>
+<p style="margin-top:10px;">Cette veille est également liée à mon projet professionnel dans la cybersécurité : un réseau sans fil doit être performant, mais il doit aussi être correctement configuré, surveillé et protégé. Comprendre les nouvelles générations de Wi-Fi m'aide donc à développer une vision plus complète des infrastructures informatiques.</p>
+</div>
+<div class="section-title">9. Sources utilisées pour ma veille</div>
+<div class="card">
+<ul>
+<li><a href="https://www.ieee802.org/11/Reports/802.11_Timelines.htm" rel="noopener noreferrer" target="_blank">IEEE — Calendrier officiel des normes 802.11</a> : suivi des étapes et du calendrier de développement de la norme.</li>
+<li><a href="https://www.ieee802.org/11/" rel="noopener noreferrer" target="_blank">IEEE 802.11 Working Group</a> : actualités et avancement des travaux du groupe de normalisation.</li>
+<li><a href="https://ieee802.org/11/Reports/tgbn_update.htm" rel="noopener noreferrer" target="_blank">IEEE — Task Group BN (UHR)</a> : informations techniques et étapes du projet Wi-Fi 8.</li>
+<li><a href="https://wballiance.com/wi-fi-8/" rel="noopener noreferrer" target="_blank">Wireless Broadband Alliance — Wi-Fi 8</a> : objectifs et usages attendus de la nouvelle génération.</li>
+<li><a href="https://www.mouser.com/en/applications/how-close-is-wifi-8-what-can-we-expect/" rel="noopener noreferrer" target="_blank">Mouser — How Close is Wi-Fi 8 and What Can We Expect?</a> : présentation des technologies envisagées et comparaison avec le Wi-Fi 7.</li>
+</ul>
+<p style="margin-top:12px;font-size:13px;color:var(--text-muted);">Veille mise à jour le 13 décembre 2026. Les éléments concernant les fonctions et les dates du Wi-Fi 8 sont susceptibles d'évoluer avec la publication de la norme définitive.</p>
+</div>
+</div>
+<!-- =========== CONTACT =========== -->
+<div class="page" id="contact">
+<div class="hero-tag">Me contacter</div>
+<h1 style="font-family:'Syne',sans-serif;font-weight:800;font-size:42px;letter-spacing:-1px;margin-bottom:16px;">Contact</h1>
+<p style="color:var(--text-muted);margin-bottom:40px;">Vous souhaitez me contacter pour une opportunite, un stage ou simplement echanger ? Remplissez le formulaire ci-dessous.</p>
+<div class="card" style="margin-bottom:24px;">
+<div class="card-title" style="margin-bottom:12px;">Mes coordonnees</div>
+<div class="contact-chips" style="flex-direction:column;align-items:flex-start;">
+<div class="chip">
+<svg fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"></path></svg>
+        06.24.81.26.35
+      </div>
+<div class="chip">
+<svg fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        nassim.dib78300@gmail.com
+      </div>
+<div class="chip">
+<svg fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        13 rue du pont ancien, 78300 Poissy
+      </div>
+</div>
+</div>
+<div class="card">
+<div class="card-title" style="margin-bottom:20px;">Laissez-moi un message</div>
+<div class="contact-grid">
+<div class="form-group">
+<label>Votre prenom</label>
+<input id="c-prenom" placeholder="Jean" type="text"/>
+</div>
+<div class="form-group">
+<label>Votre nom</label>
+<input id="c-nom" placeholder="Dupont" type="text"/>
+</div>
+<div class="form-group">
+<label>Votre email</label>
+<input id="c-email" placeholder="jean.dupont@email.com" type="email"/>
+</div>
+<div class="form-group">
+<label>Votre telephone (optionnel)</label>
+<input id="c-tel" placeholder="06 XX XX XX XX" type="tel"/>
+</div>
+<div class="form-group">
+<label>Objet</label>
+<select id="c-objet">
+<option value="">Choisir un objet</option>
+<option>Proposition de stage</option>
+<option>Proposition d'alternance</option>
+<option>Collaboration</option>
+<option>Autre</option>
+</select>
+</div>
+<div class="form-group">
+<label>Votre entreprise (optionnel)</label>
+<input id="c-entreprise" placeholder="Nom de votre entreprise" type="text"/>
+</div>
+<div class="form-group full">
+<label>Votre message</label>
+<textarea id="c-message" placeholder="Bonjour Nassim, je vous contacte pour..."></textarea>
+</div>
+</div>
+<button class="btn-send" onclick="sendForm()">Envoyer le message</button>
+<div class="success-msg" id="success-msg">
+      Merci pour votre message ! Je vous repondrai dans les plus brefs delais.
+    </div>
+</div>
+</div>
+<footer>
+  © 2026 Nassim DIB — Portfolio BTS SIO
+</footer>
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function sendForm() {
+  const prenom = document.getElementById('c-prenom').value.trim();
+  const nom = document.getElementById('c-nom').value.trim();
+  const email = document.getElementById('c-email').value.trim();
+  const message = document.getElementById('c-message').value.trim();
+
+  if (!prenom || !nom || !email || !message) {
+    alert('Merci de remplir au minimum votre prenom, nom, email et message.');
+    return;
+  }
+
+  // Simule l'envoi (sans backend)
+  document.getElementById('success-msg').style.display = 'block';
+  document.getElementById('c-prenom').value = '';
+  document.getElementById('c-nom').value = '';
+  document.getElementById('c-email').value = '';
+  document.getElementById('c-tel').value = '';
+  document.getElementById('c-objet').value = '';
+  document.getElementById('c-entreprise').value = '';
+  document.getElementById('c-message').value = '';
+
+  setTimeout(() => {
+    document.getElementById('success-msg').style.display = 'none';
+  }, 5000);
+}
+</script>
+</body>
+</html>
